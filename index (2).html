@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zahra & Marrio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f3e8;--ink:#3f4222;--ol:#6b6f3a;--gd:#b59f73;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:clamp(1rem,2.2vw,1.2rem);line-height:1.6;overflow-x:hidden}
+.lbl{font:400 clamp(.62rem,1.5vw,.78rem)/1.7 var(--sans);letter-spacing:.3em;text-transform:uppercase}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:center;gap:clamp(14px,4vw,44px);padding:16px 12px 26px;background:linear-gradient(var(--bg) 45%,transparent)}
+nav a{color:var(--ink);text-decoration:none;opacity:.8}
+nav a:hover,nav a:focus-visible{opacity:1;color:var(--ol)}
+section{position:relative;padding:clamp(52px,9vw,96px) clamp(36px,10vw,150px);text-align:center}
+.wrap{position:relative;z-index:2;max-width:940px;margin:auto}
+h2{font:400 clamp(.7rem,1.8vw,.9rem)/1 var(--sans);letter-spacing:.35em;text-transform:uppercase;margin-bottom:34px}
+h2::after{content:"";display:block;width:44px;height:1px;background:var(--gd);margin:14px auto 0}
+.im{position:absolute;pointer-events:none;z-index:3;height:auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.i-tl{top:0;left:0;width:min(410px,46vw)}
+.i-tr{top:70px;right:0;width:min(165px,20vw)}
+.i-c{top:150px;left:0;width:min(315px,26vw)}
+.i-e{left:0;bottom:0;width:min(220px,14vw)}
+.i-f{right:0;top:0;width:min(175px,18vw)}
+#home{min-height:100svh;display:flex;align-items:center;padding-top:84px;padding-bottom:40px}
+.arch{width:min(640px,90vw);margin:auto;border:1px solid var(--gd);border-bottom:0;border-radius:999px 999px 0 0;padding:clamp(70px,14vw,130px) 20px 0;overflow:hidden;position:relative;z-index:2;opacity:0;animation:rise 1.4s .2s forwards}
+@keyframes rise{from{transform:translateY(20px)}to{opacity:1;transform:none}}
+h1{font-weight:400;font-size:clamp(2.5rem,10vw,5.4rem);line-height:1.05;margin:18px 0}
+h1 i{color:var(--gd);font-size:1.15em;padding:0 .05em}
+.date{font:400 clamp(.9rem,2.6vw,1.15rem)/1.6 var(--sans);letter-spacing:.28em;margin-top:6px}
+.quote{font-style:italic;margin:16px 0 8px;color:#5c5f3d}
+#guest{font-style:italic;margin-top:10px;color:var(--ol)}
+#cd{display:flex;justify-content:center;gap:clamp(12px,4vw,26px);margin:14px 0 0}
+#cd div{min-width:48px}
+#cd b{display:block;font:400 clamp(1.5rem,5vw,2rem)/1 var(--serif)}
+.scene{display:block;width:calc(100% + 40px);max-width:none;height:auto;margin:14px -20px 0;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%),linear-gradient(to right,transparent,#000 10%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 16%),linear-gradient(to right,transparent,#000 10%,#000 94%,transparent);mask-composite:intersect}
+.formcard{width:min(520px,100%);margin:auto;border:1px solid var(--gd);border-radius:999px 999px 36px 36px;padding:clamp(80px,17vw,130px) clamp(24px,6vw,52px) 44px;background:rgba(255,255,255,.35)}
+.formcard p{font-style:italic;color:#5c5f3d;margin-bottom:26px}
+.formcard label{display:block;margin-bottom:6px;color:var(--ol)}
+input[type=text]{width:100%;background:transparent;border:0;border-bottom:1px solid var(--gd);padding:10px 4px;font:400 1.35rem var(--serif);text-align:center;color:var(--ink);outline:0;border-radius:0}
+input[type=text]:focus{border-color:var(--ol)}
+input::placeholder{font-style:italic;color:#9a9674}
+.hp{position:absolute;left:-9999px;opacity:0}
+.btn{display:inline-block;margin-top:26px;border:0;cursor:pointer;background:var(--ol);color:#fff;padding:15px 48px;border-radius:99px;font:400 .8rem var(--sans);letter-spacing:.3em;transition:background .3s,transform .3s}
+.btn:hover,.btn:focus-visible{background:var(--ink);transform:translateY(-2px)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+#st{min-height:1.7em;margin:16px 0 0;font-style:italic}
+#st.err{color:#9a4a3a}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr)}
+.col{padding:6px clamp(12px,3vw,32px)}
+.col+.col{border-left:1px solid rgba(181,159,115,.5)}
+.col svg{width:30px;height:30px;stroke:var(--gd);fill:none;stroke-width:1.4;margin-bottom:8px}
+.col .lbl{color:var(--ol)}.col h3{font-weight:400;font-size:1.35em;margin:6px 0}
+.col p{font-size:.9em;font-style:italic;color:#5c5f3d}
+.tl{display:flex;justify-content:center;gap:clamp(36px,10vw,110px);flex-wrap:wrap}
+.tl>div{width:clamp(130px,30vw,190px);position:relative}
+.tl>div+div::before{content:"";position:absolute;top:32px;right:100%;width:clamp(36px,10vw,110px);height:1px;background:var(--gd)}
+.tl .c{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:rgba(181,159,115,.2);display:grid;place-items:center}
+.tl svg{width:34px;height:34px;stroke:var(--ol);fill:none;stroke-width:1.3}
+.end{min-height:clamp(230px,38vw,320px);background:url(img-swirl.webp) center 20px/min(760px,100%) auto no-repeat;padding-top:clamp(70px,14vw,130px)}
+.sign{font-style:italic;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.2}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:22px clamp(20px,6vw,60px) 28px}
+.rv{opacity:1;transition:opacity 1s,transform 1s}
+.js .rv{opacity:0;transform:translateY(22px)}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:720px){
+.grid3{grid-template-columns:1fr;gap:26px}
+.col+.col{border-left:0;border-top:1px solid rgba(181,159,115,.5);padding-top:24px}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:26px 8px}
+.tl>div{width:auto}.tl>div::before{display:none}
+footer{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.arch{opacity:1}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="lbl"><a href="#home">Home</a><a href="#rsvp">RSVP</a><a href="#details">Detail</a><a href="#day">Acara</a></nav>
+
+<section id="home">
+<img class="im i-tl" src="img-tl.webp" alt="">
+<img class="im i-tr" src="img-tr.webp" alt="">
+<img class="im i-c" src="img-c.webp" alt="">
+<div class="arch">
+<p class="lbl">Dengan penuh sukacita</p>
+<h1><span data-k="n1"></span> <i>&amp;</i> <span data-k="n2"></span></h1>
+<p class="date" data-k="dateText"></p>
+<p class="lbl" data-k="place"></p>
+<p class="quote">Pernikahan indah yang mempertemukan kamu dan aku</p>
+<p id="guest" hidden></p>
+<div id="cd" aria-live="polite"></div>
+<img class="scene" src="img-lake.webp" alt="Pemandangan danau">
+</div>
+</section>
+
+<section id="rsvp">
+<img class="im i-e" src="img-e.webp" alt=""><div class="wrap rv">
+<div class="formcard">
+<h2>Konfirmasi Kehadiran</h2>
+<p>Kami akan sangat senang merayakannya bersama Anda. Tulis nama Anda untuk mengonfirmasi kehadiran.</p>
+<form id="f" autocomplete="off">
+<label class="lbl" for="nm">Nama lengkap</label>
+<input type="text" id="nm" name="nama" placeholder="Tulis nama Anda" maxlength="80" required>
+<input type="text" class="hp" name="website" tabindex="-1" aria-hidden="true">
+<button class="btn" id="go" type="submit">KIRIM</button>
+<p id="st" role="status"></p>
+</form>
+</div>
+</div></section>
+
+<section id="details">
+<img class="im i-f" src="img-f.webp" alt=""><div class="wrap rv">
+<h2>Detail Acara</h2>
+<div class="grid3">
+<div class="col"><svg viewBox="0 0 32 32"><path d="M16 29C9 20 7 16 7 12a9 9 0 0118 0c0 4-2 8-9 17z"/><circle cx="16" cy="12" r="3"/></svg><p class="lbl">Lokasi</p><h3 data-k="place"></h3><p>Tempat yang indah untuk selamanya</p></div>
+<div class="col"><svg viewBox="0 0 32 32"><circle cx="12" cy="17" r="8"/><circle cx="20" cy="17" r="8"/></svg><p class="lbl">Tanggal</p><h3 data-k="dateText"></h3><p>Simpan tanggalnya untuk perayaan kami</p></div>
+<div class="col"><svg viewBox="0 0 32 32"><path d="M16 29V10M16 20c-6 0-8-5-8-9 6 0 8 4 8 9zM16 16c0-5 3-8 8-8 0 5-3 8-8 8z"/></svg><p class="lbl">Akad &amp; Resepsi</p><h3>Hilton Bandung Hotel</h3><p>Bandung<br>Bergabunglah dalam kebahagiaan kami</p></div>
+</div></div></section>
+
+<section id="day">
+<div class="wrap rv">
+<h2>Susunan Acara</h2>
+<div class="tl">
+<div><div class="c"><svg viewBox="0 0 36 36"><circle cx="14" cy="20" r="8"/><circle cx="23" cy="20" r="8"/><path d="M18 4l3 4-3 3-3-3z"/></svg></div><b>08.30 &ndash; 10.00</b><br>Akad Nikah</div>
+<div><div class="c"><svg viewBox="0 0 36 36"><path d="M7 6h9l-1 9a3.5 3.5 0 01-7 0zM11.5 18v10M8 28h7M21 8h8l-1 7a3.5 3.5 0 01-6 0zM25 19v9M22 28h6"/></svg></div><b>11.00 &ndash; 14.00</b><br>Resepsi</div>
+</div>
+</div></section>
+
+<section class="end"><div class="wrap rv"><p class="sign">Orang-orang baik,<br>hari-hari cerah</p></div></section>
+
+<footer class="lbl"><span><span data-k="n1"></span> &amp; <span data-k="n2"></span></span><span data-k="dateText"></span><span data-k="place"></span></footer>
+
+<script>
+/* ===== EDIT DI SINI ===== */
+const CFG={
+  n1:'Zahra', n2:'Marrio',
+  dateText:'Minggu, 13 Desember 2026',
+  date:'2026-12-13T08:30:00+07:00',   // tahun-bulan-tanggalTjam:menit:detik+zona waktu (WIB = +07:00)
+  place:'Hilton Bandung Hotel, Bandung',
+  // Sambungan ke Google Form -> Spreadsheet (lihat panduan):
+  formAction:'',  // contoh: https://docs.google.com/forms/d/e/XXXX/formResponse
+  entryId:''      // contoh: entry.123456789
+};
+/* ======================== */
+document.documentElement.classList.add('js');
+document.title=CFG.n1+' & '+CFG.n2;
+document.querySelectorAll('[data-k]').forEach(e=>e.textContent=CFG[e.dataset.k]);
+
+// Nama tamu dari link, contoh: situs.vercel.app/?to=Budi
+const nm=document.getElementById('nm'),g=new URLSearchParams(location.search).get('to');
+if(g){const el=document.getElementById('guest');el.textContent='Kepada Yth. '+g;el.hidden=false;nm.value=g.slice(0,80)}
+
+// Hitung mundur
+const cd=document.getElementById('cd'),T=new Date(CFG.date).getTime();
+function tick(){
+  const d=T-Date.now();
+  if(d<=0){cd.innerHTML='<p class="lbl">Hari bahagia telah tiba</p>';return}
+  let r=d;cd.innerHTML=[[864e5,'Hari'],[36e5,'Jam'],[6e4,'Menit'],[1e3,'Detik']].map(([m,n])=>{const x=Math.floor(r/m);r-=x*m;return `<div><b>${x}</b><span class="lbl" style="letter-spacing:.15em">${n}</span></div>`}).join('');
+}
+tick();setInterval(tick,1000);
+
+// Muncul saat di-scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+// Form -> Google Form -> Spreadsheet
+const f=document.getElementById('f'),st=document.getElementById('st'),go=document.getElementById('go');
+const say=(t,err)=>{st.textContent=t;st.className=err?'err':''};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(f.website.value)return; // jebakan spam
+  const name=nm.value.trim();
+  if(!name){say('Nama wajib diisi.',1);return}
+  if(!CFG.formAction||!CFG.entryId){say('Form belum tersambung ke spreadsheet. Isi formAction dan entryId di CFG.',1);return}
+  go.disabled=true;say('Mengirim…');
+  try{
+    const b=new URLSearchParams();b.append(CFG.entryId,name);
+    await fetch(CFG.formAction,{method:'POST',mode:'no-cors',body:b});
+    say('Terima kasih, '+name+'. Kehadiran Anda sudah kami catat.');f.reset();
+  }catch(_){say('Gagal mengirim. Periksa koneksi, lalu coba lagi.',1)}
+  go.disabled=false;
+});
+</script>
+</body>
+</html>
